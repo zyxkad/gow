@@ -10,6 +10,7 @@ FROM ${BASE_APP_IMAGE} AS bwrap-builder
 WORKDIR /root
 COPY ignore_capabilities.patch /root/
 RUN dnf install -y git meson ca-certificates dpkg-dev && \
+    dnf install -y dotnet-runtime-10.0 && \
     git clone https://github.com/containers/bubblewrap && \
     cd bubblewrap && \
     ./ci/builddeps.sh && \
