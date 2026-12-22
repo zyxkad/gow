@@ -10,7 +10,6 @@ FROM ${BASE_APP_IMAGE} AS bwrap-builder
 WORKDIR /root
 COPY ignore_capabilities.patch /root/
 RUN dnf install -y git meson ca-certificates dpkg-dev && \
-    dnf install -y dotnet-runtime-10.0 && \
     git clone https://github.com/containers/bubblewrap && \
     cd bubblewrap && \
     ./ci/builddeps.sh && \
@@ -35,7 +34,7 @@ dnf config-manager setopt fedora-cisco-openh264.enabled=1
 dnf install -y steam
 
 # Additional packages
-dnf install -y NetworkManager bluez ibus pkexec file pciutils lsb-release
+dnf install -y NetworkManager bluez ibus pkexec file pciutils lsb-release dotnet-runtime-10.0
 
 # Cleanup
 # We'll be using a custom steam startup script, the default `steam` script that comes from Fedora was failing
